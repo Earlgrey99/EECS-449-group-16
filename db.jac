@@ -677,6 +677,17 @@ def save_application_answers(user_id: int, answers_json: str, conn: any = None) 
     return get_user_by_id(user_id, conn=db_conn);
 }
 
+"""Save the job preferences (role level, work style, company size, extra skills)."""
+def save_job_preferences_row(user_id: int, preferences_json: str, conn: any = None) -> dict[str, any] | None {
+    db_conn = conn if conn is not None else get_db_connection();
+    db_conn.execute(
+        "UPDATE users SET job_preferences = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+        (preferences_json, user_id)
+    );
+    db_conn.commit();
+    return get_user_by_id(user_id, conn=db_conn);
+}
+
 """Set the tailored resume that applications attach instead of the newest saved one.
 
 None clears it, so applications go back to the default resume.
